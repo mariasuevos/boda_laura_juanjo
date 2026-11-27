@@ -43,16 +43,16 @@ const EnvelopeOverlay = () => {
 
     return (
         <div
-            className={`fixed inset-0 flex items-center justify-center bg-[#fdfaf5] overflow-hidden transition-opacity duration-[2000ms] ${isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+            className={`fixed inset-0 flex items-center justify-center bg-[#fdfaf5] md:bg-[#ede8dc] overflow-hidden transition-opacity duration-[2000ms] ${isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
             style={{ zIndex: 99999 }}
         >
             <div className="relative w-full h-full flex items-center justify-center">
-                {/* Video */}
+                {/* Video: pantalla completa en móvil; en ordenador, pequeño y centrado con bordes difuminados */}
                 <video
                     ref={videoRef}
                     // Hack for iOS Safari to show first frame
                     src={`${videoSobre}#t=0.001`}
-                    className="w-full h-full object-cover"
+                    className="envelope-video w-full h-full object-cover md:w-auto md:h-[88vh] md:object-contain"
                     muted={true}
                     playsInline={true}
                     autoPlay={false}
@@ -63,11 +63,7 @@ const EnvelopeOverlay = () => {
                 {!isPlaying && (
                     <button
                         onClick={handleOpen}
-                        className="absolute z-50 rounded-full cursor-pointer hover:scale-105 transition-transform"
-                        style={{
-                            width: '30vmin',
-                            height: '30vmin',
-                        }}
+                        className="absolute inset-0 z-50 cursor-pointer"
                         aria-label="Abrir invitación"
                     />
                 )}
